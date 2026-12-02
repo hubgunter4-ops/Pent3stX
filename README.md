@@ -63,6 +63,18 @@ curl http://127.0.0.1:8765/api/status
 
 Solo se conservan endpoints `/api/*`; el listener está fijado a `127.0.0.1`. No se debe cambiar a `0.0.0.0` ni publicar el servicio.
 
+## Solución de problemas
+
+Problemas frecuentes y su causa exacta:
+
+- **"Pent3stX GUI necesita Tkinter"**: falta el paquete del sistema `python3-tk` (Debian/Kali) para tu versión de Python. Instálalo con el gestor del sistema; no es un paquete pip.
+- **"backend local no está iniciado" o "no respondió a tiempo"**: otro proceso ocupa `127.0.0.1:8765`. La GUI solo reutiliza un backend existente si `/api/status` responde `backend: ok` con la raíz de este mismo repositorio; si no, cierra el proceso viejo y reabre la GUI.
+- **El plan se genera pero "Ejecutar" no aparece o devuelve 409**: sin dry-run aprobado del comando exacto no hay ejecución. Si el dry-run falla por autorización, falta una `authorization_reference` usable en `scope.yaml`. No puede quedar vacía ni ser un placeholder: `""`, `pendiente`, `todo`, `completar`, `por completar`, `example` y `ejemplo` se rechazan igual que un valor ausente.
+- **409 "el comando cambió tras el dry-run"**: el target, scope, acciones o pipeline cambiaron entre el dry-run y la ejecución. Repite **Ver plan (dry-run)** y ejecuta el plan recién aprobado.
+- **`/api/status` dice `pentestx_present: false`**: el servidor se arrancó fuera de la raíz del repositorio. Ejecuta siempre desde la raíz del clon.
+- **El motor/planner no carga**: el servidor carga `web-ui/engine/engine.py` por ruta y falla cerrado si no existe. No muevas ni renombres `web-ui/engine/`, `web-ui/msf/` ni `web-ui/tools/`.
+- **PyYAML no instalado**: `scope.yaml` se lee con un lector de respaldo del subconjunto plano/sequences del formato del repo; con sintaxis no soportada falla cerrado. Instala `python3-yaml` o `pip install -r requirements.txt` para YAML completo.
+
 ## Validación sin escaneos
 
 ```bash
