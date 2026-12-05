@@ -241,3 +241,25 @@ opciones no aparecen nunca.
 - No usa `msf_session_write` (escribir en sesiones interactivas):
   el panel no la expone.
 - No toca `pentestx.py` ni `pentestx_controlled.py`.
+
+## Panel standalone (anclado a la casilla)
+
+`standalone/` trae la misma idea en un solo script Python (solo
+stdlib, sin Flask): `pent3stx_msf_panel.py`, con `scope.example.yaml`
+y `findings.example.json`. No sustituye a este panel; es para usarlo
+en el lab sin arrancar el workbench completo. El mismo flujo por CLI
+está en `standalone/armitage_mcp.py` (acciones estilo Armitage,
+incluida la indicación en texto crudo con `run`); la integración con
+la GUI de Armitage se explica en `standalone/armitage-integracion.md`.
+
+Está anclado a la misma casilla que este panel:
+**“Confirmo que tengo autorización escrita para este alcance”**.
+En este panel esa casilla es `confirm_written_authorization` y sin
+ella `check` / `run` / detener sesión devuelven 409. En el
+standalone el equivalente es el doble cerrojo `scope.yaml`
+`authorized: true` **y** `--authorize` / casilla por acción; sin las
+dos, generar payload, handler, portscan, escribir en sesión y
+cerrar sesión se niegan. Target solo `127.0.0.1`, LHOST solo
+`127.0.0.1`, handler `exploit/multi/handler` por la misma conexión
+MCP. Detalles y la tabla servicio → módulo → payload en
+`standalone/README.md`.
