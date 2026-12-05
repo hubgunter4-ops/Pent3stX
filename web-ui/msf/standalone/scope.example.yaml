@@ -1,0 +1,17 @@
+# Pent3stX + Metasploit — scope FIJO, lab-only
+# Target: SOLO 127.0.0.1. Cualquier otro valor hace que el script se niegue.
+# authorized: false por defecto a proposito. Ponlo en true SOLO si tienes
+# autorizacion escrita para probar ese target, y vuelve a false al terminar.
+scope:
+  name: lab-local
+  target: 127.0.0.1
+  authorized: false
+  owner: Manuel - lab propio
+  lport: 4444
+  workspace: default
+pent3stx:
+  findings_file: findings.json
+msf:
+  mcp_url: http://127.0.0.1:3000/mcp
+  # Token de msfmcpd: mejor por env MSF_MCP_AUTH_TOKEN, nunca en git.
+  # mcp_token: ${MSF_MCP_AUTH_TOKEN}

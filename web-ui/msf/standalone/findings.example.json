@@ -1,0 +1,55 @@
+{
+    "note": "Un servicio por plataforma. El recon correlaciona cada uno con modulos MSF y sugiere que payload probar. Todo en 127.0.0.1, lab-only.",
+    "services": [
+        {
+            "host": "127.0.0.1",
+            "os": "Windows 10 (lab)",
+            "platform": "windows",
+            "port": 445,
+            "product": "SMB",
+            "service": "smb"
+        },
+        {
+            "host": "127.0.0.1",
+            "os": "Windows 10 (lab)",
+            "platform": "windows",
+            "port": 3389,
+            "product": "RDP",
+            "service": "rdp"
+        },
+        {
+            "host": "127.0.0.1",
+            "os": "Ubuntu (lab)",
+            "platform": "linux",
+            "port": 22,
+            "product": "OpenSSH",
+            "service": "ssh"
+        },
+        {
+            "host": "127.0.0.1",
+            "os": "Linux (lab)",
+            "platform": "php",
+            "port": 80,
+            "product": "Apache + PHP",
+            "service": "http"
+        },
+        {
+            "host": "127.0.0.1",
+            "os": "Linux (lab)",
+            "platform": "python",
+            "port": 8000,
+            "product": "Flask / Python",
+            "service": "http"
+        },
+        {
+            "host": "127.0.0.1",
+            "os": "Android emulator (lab)",
+            "platform": "android",
+            "port": 5555,
+            "product": "ADB",
+            "service": "adb"
+        }
+    ],
+    "target": "127.0.0.1",
+    "tool": "Pent3stX (ejemplo)"
+}
